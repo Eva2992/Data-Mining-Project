@@ -1,0 +1,71 @@
+OrderID,CustomerID,Age,Gender,City,Category,Product,Qty,UnitPrice,DiscountPct,Payment,OrderDate,DeliveryDays,Rating,Returned,Churned
+1001,C101,24,F,Dhaka,Electronics,Smartphone,1,22000,5,bKash,2026-09-02,3,5,No,No
+1002,C101,24,F,Dhaka,Accessories,Phone Case,2,350,0,bKash,2026-09-02,3,4,No,No
+1003,C102,31,M,Chattogram,Fashion,Running Shoes,1,3200,10,Card,2026-09-05,4,3,No,No
+1004,C103,19,F,Savar,Fashion,Kurti,3,1200,15,COD,2026-09-07,5,2,Yes,Yes
+1005,C104,45,M,Dhaka,Electronics,Laptop,1,68000,0,Card,2026-09-09,2,5,No,No
+1006,C104,45,M,Dhaka,Accessories,Mouse,1,900,0,Card,2026-09-09,2,5,No,No
+1007,C105,28,F,Sylhet,Grocery,Rice 5kg,4,420,0,COD,2026-09-11,6,4,No,Yes
+1008,C106,36,M,Khulna,Home,Blender,1,4500,20,bKash,2026-09-14,4,4,No,No
+1009,C107,22,F,Dhaka,Fashion,Handbag,1,2800,25,Card,2026-09-15,3,1,Yes,Yes
+1010,C108,52,M,Rajshahi,Electronics,Headphones,1,3500,5,bKash,2026-09-18,5,4,No,No
+1011,C102,31,M,Chattogram,Fashion,T-Shirt,2,650,10,Card,2026-09-20,4,4,No,No
+1012,C109,27,F,Dhaka,Home,Cookware Set,1,5200,10,COD,2026-09-22,3,,No,No
+1013,C110,40,F,Gazipur,Grocery,Cooking Oil 5L,2,980,0,bKash,2026-09-25,4,5,No,No
+1014,C111,,M,Dhaka,Electronics,Smartphone,1,18500,15,Card,2026-09-27,2,4,No,No
+1015,C103,19,F,Savar,Fashion,Sandals,1,900,20,COD,2026-09-29,6,2,Yes,Yes
+1016,C144,21,F,Dhaka,Fashion,Sandals,1,640,20,COD,2026-09-30,3,3,No,No
+1017,C145,23,M,Cumilla,Grocery,Lentils 2kg,3,280,5,COD,2026-10-01,4,5,No,No
+1018,C136,31,F,Savar,Grocery,Rice 5kg,4,440,5,COD,2026-10-02,4,5,No,No
+1019,C112,42,M,Dhaka,Accessories,USB Cable,1,210,10,COD,2026-10-03,2,5,No,No
+1020,C131,25,M,Dhaka,Electronics,Laptop,1,53210,15,COD,2026-10-04,4,5,No,No
+1021,C116,44,F,Rajshahi,Electronics,Power Bank,1,1480,10,bKash,2026-10-05,6,3,Yes,Yes
+1022,C115,21,M,Chattogram,Grocery,Cooking Oil 5L,4,880,0,bKash,2026-10-06,4,5,No,No
+1023,C133,32,F,Gazipur,Fashion,T-Shirt,3,830,25,Card,2026-10-07,4,5,No,No
+1024,C150,24,F,Dhaka,Fashion,Running Shoes,1,3460,10,Card,2026-10-08,2,4,No,No
+1025,C129,31,M,Sylhet,Grocery,Tea 500g,2,340,0,bKash,2026-10-09,5,2,Yes,Yes
+1026,C148,24,M,Barishal,Electronics,Laptop,1,61160,15,bKash,2026-10-10,6,2,Yes,Yes
+1027,C118,26,F,Gazipur,Electronics,Headphones,1,3960,15,COD,2026-10-11,3,4,No,No
+1028,C134,24,F,Dhaka,Electronics,Smartwatch,1,8720,10,bKash,2026-10-12,3,3,No,No
+1029,C143,21,M,Cumilla,Electronics,Smartwatch,1,6320,0,COD,2026-10-13,5,2,Yes,Yes
+1030,C126,24,M,Gazipur,Electronics,Smartphone,1,16910,15,bKash,2026-10-14,3,4,No,No
+1031,C117,20,F,Sylhet,Fashion,Panjabi,1,1200,20,bKash,2026-10-15,4,,No,No
+1032,C149,31,M,Dhaka,Home,Blender,1,3700,5,bKash,2026-10-16,3,5,No,No
+1033,C127,53,M,Chattogram,Fashion,Panjabi,1,2240,0,bKash,2026-10-17,3,2,No,Yes
+1034,C146,45,M,Dhaka,Grocery,Lentils 2kg,2,340,5,Card,2026-10-18,2,3,No,No
+1035,C114,28,M,Gazipur,Fashion,Kurti,1,1640,25,bKash,2026-10-19,3,4,No,No
+1036,C121,49,M,Khulna,Grocery,Rice 5kg,2,400,0,COD,2026-10-20,5,1,No,No
+1037,C124,40,F,Gazipur,Fashion,T-Shirt,1,840,25,COD,2026-10-21,4,5,No,No
+1038,C137,52,M,Khulna,Accessories,Phone Case,1,330,0,Card,2026-10-22,4,2,No,Yes
+1039,C146,45,M,Dhaka,Accessories,USB Cable,2,340,5,Card,2026-10-23,2,5,No,No
+1040,C138,35,F,Rangpur,Grocery,Cooking Oil 5L,2,1040,0,Card,2026-10-24,5,2,Yes,Yes
+1041,C139,54,M,Gazipur,Grocery,Rice 5kg,3,410,5,bKash,2026-10-25,4,4,No,No
+1042,C122,52,M,Chattogram,Fashion,Handbag,1,2960,20,COD,2026-10-26,4,5,No,No
+1043,C145,23,M,Cumilla,Electronics,Headphones,1,3620,10,Card,2026-10-27,4,5,No,No
+1044,C142,20,F,Dhaka,Electronics,Smartphone,1,15990,5,Card,2026-10-28,2,4,No,No
+1045,C140,39,F,Khulna,Accessories,Phone Case,1,260,0,COD,2026-10-29,5,2,No,Yes
+1046,C147,24,F,Sylhet,Fashion,Panjabi,1,2360,20,bKash,2026-10-30,5,2,Yes,Yes
+1047,C132,34,M,Dhaka,Electronics,Headphones,1,4430,5,COD,2026-10-31,2,,No,No
+1048,C151,18,F,Dhaka,Home,Cookware Set,1,4060,10,COD,2026-11-01,4,4,No,No
+1049,C135,34,M,Cumilla,Grocery,Lentils 2kg,4,330,5,Card,2026-11-02,5,,No,No
+1050,C119,54,F,Dhaka,Electronics,Smartwatch,1,8530,15,COD,2026-11-03,3,5,No,Yes
+1051,C141,52,M,Sylhet,Electronics,Smartphone,1,15550,5,COD,2026-11-04,4,1,No,No
+1052,C128,36,F,Gazipur,Fashion,T-Shirt,2,480,0,Card,2026-11-05,4,3,Yes,Yes
+1053,C133,32,F,Gazipur,Grocery,Tea 500g,3,360,0,bKash,2026-11-06,4,3,No,No
+1054,C140,39,F,Khulna,Fashion,Running Shoes,1,3600,10,bKash,2026-11-07,6,2,No,Yes
+1055,C120,30,M,Savar,Electronics,Power Bank,1,1730,15,COD,2026-11-08,4,2,Yes,Yes
+1056,C139,54,M,Gazipur,Fashion,Running Shoes,1,2770,20,Card,2026-11-09,4,2,No,No
+1057,C130,,M,Cumilla,Electronics,Headphones,1,2320,0,Card,2026-11-10,5,2,No,Yes
+1058,C138,35,F,Rangpur,Electronics,Laptop,1,57320,5,bKash,2026-11-11,5,1,Yes,Yes
+1059,C149,31,M,Dhaka,Fashion,Running Shoes,1,3910,25,Card,2026-11-12,3,4,No,No
+1060,C119,54,F,Dhaka,Grocery,Rice 5kg,4,430,5,bKash,2026-11-13,3,2,Yes,Yes
+1061,C118,26,F,Gazipur,Fashion,Kurti,1,1000,15,COD,2026-11-14,4,3,No,No
+1062,C113,49,F,Rangpur,Accessories,USB Cable,1,190,10,COD,2026-11-15,6,1,No,Yes
+1063,C125,51,M,Chattogram,Fashion,Panjabi,1,1940,15,COD,2026-11-16,3,4,No,No
+1064,C128,36,F,Gazipur,Fashion,Sandals,3,930,20,bKash,2026-11-17,4,2,No,Yes
+1065,C127,,M,Chattogram,Electronics,Smartwatch,1,5990,10,Card,2026-11-18,4,3,Yes,Yes
+1066,C143,21,M,Cumilla,Fashion,Handbag,1,2910,10,COD,2026-11-19,5,3,No,Yes
+1067,C114,28,M,Gazipur,Accessories,Mouse,1,1020,0,bKash,2026-11-20,5,2,No,No
+1068,C123,33,M,Barishal,Electronics,Headphones,1,3030,10,COD,2026-11-21,5,3,Yes,Yes
+1069,C144,21,F,Dhaka,Fashion,T-Shirt,1,610,0,COD,2026-11-22,2,5,No,No
+1070,C136,31,F,Savar,Accessories,Phone Case,2,430,0,Card,2026-11-23,3,5,No,No

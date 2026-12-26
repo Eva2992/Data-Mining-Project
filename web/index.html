@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Churn Predictor · Decision Tree</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🌳</span>
+      <div>
+        <h1>Online Shopping Churn Predictor</h1>
+        <p>Decision Tree (CART · Gini) — run and compare Python, Java, and C++</p>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-tab="run">Run Model</button>
+      <button class="tab" data-tab="compare">Compare</button>
+      <button class="tab" data-tab="weka">WEKA Tree</button>
+      <button class="tab" data-tab="predict">Predict Customer</button>
+      <button class="tab" data-tab="dataset">Dataset</button>
+      <button class="tab" data-tab="source">Source Code</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============================== RUN ============================== -->
+    <section id="tab-run" class="panel active">
+      <section id="languageStep" class="card language-step">
+        <span class="step-label">STEP 1</span>
+        <h2>Choose a language to run the decision tree</h2>
+        <p class="muted">Select Python, Java, or C++ to continue to the model settings.</p>
+        <div class="lang-grid" id="langGrid" aria-label="Execution language"></div>
+      </section>
+
+      <section id="settingsStep" class="hidden">
+        <div class="settings-heading">
+          <div>
+            <span class="step-label">STEP 2</span>
+            <h2>Configure and run <span id="selectedLanguage" class="pill"></span></h2>
+          </div>
+          <div class="language-switch">
+            <label for="settingsLanguage">Change language</label>
+            <select id="settingsLanguage" aria-label="Change execution language"></select>
+          </div>
+        </div>
+        <button class="btn back-button" id="settingsBackBtn" type="button">← Back to language selection</button>
+        <div class="grid-2">
+          <div class="card">
+            <h2>Hyper-parameters</h2>
+            <div class="params">
+              <label>Max depth <output id="depthOut">3</output>
+                <input type="range" id="maxDepth" min="1" max="10" value="3"></label>
+              <label>Min samples to split <output id="minOut">2</output>
+                <input type="range" id="minSamples" min="2" max="20" value="2"></label>
+              <label>Test ratio <output id="ratioOut">20%</output>
+                <input type="range" id="testRatio" min="0.1" max="0.5" step="0.05" value="0.2"></label>
+              <label>Random seed
+                <input type="number" id="seed" value="42" min="0"></label>
+            </div>
+            <p class="muted small">Recommended starting values are preselected. Adjust them to explore how tree complexity and the test split affect the results.</p>
+            <div class="actions">
+              <button class="btn primary" id="runBtn">▶ Run Decision Tree</button>
+              <label class="pair-language-control" for="pairCompareLanguage">Compare tree with
+                <select id="pairCompareLanguage" aria-label="Select another language to compare trees">
+                  <option value="">Choose another language</option>
+                </select>
+              </label>
+              <button class="btn primary" id="pairCompareBtn" type="button" disabled>⚖ Run Comparison</button>
+            </div>
+            <p id="pairCompareStatus" class="muted small" aria-live="polite"></p>
+            <div id="pairCompareOut"></div>
+          </div>
+        </div>
+
+        <div id="consolePanel" class="card console-card hidden">
+          <div class="console-head">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span class="console-title">Execution console</span>
+            <button class="btn tiny" id="clearConsole">clear</button>
+          </div>
+          <pre id="console" class="console">Ready. Select a language and press Run.</pre>
+        </div>
+
+        <div id="results" class="hidden">
+          <div class="results-head">
+            <h2>Evaluation Metrics <span id="resLang" class="pill"></span></h2>
+            <span id="resMeta" class="muted"></span>
+          </div>
+          <div class="metrics" id="metrics"></div>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Confusion matrix (test set)</h3>
+              <div id="confusion"></div>
+            </div>
+            <div class="card">
+              <h3>Feature importance</h3>
+              <div id="importance"></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Learned decision tree</h3>
+            <p id="treeNote" class="muted small">Left branch = condition true, right branch = false. Leaf colour shows the predicted class.</p>
+            <div class="tree-wrap"><div id="tree" class="tree"></div></div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Rules (text)</h3>
+              <pre id="rules" class="rules"></pre>
+            </div>
+            <div class="card">
+              <h3>Test-set predictions</h3>
+              <div class="table-wrap short"><table id="predTable"></table></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </section>
+    </section>
+
+    <!-- ============================ COMPARE ============================ -->
+    <section id="tab-compare" class="panel">
+      <button class="btn back-button panel-back" type="button" data-back-to-run>← Back to Run Model</button>
+      <div class="card">
+        <h2>Cross-language comparison</h2>
+        <p class="muted">Run all available implementations with the same parameter values and compare their evaluation metrics.</p>
+        <button class="btn primary" id="compareBtn" type="button">⚡ Run language comparison</button>
+        <div id="compareOut"></div>
+      </div>
+      <div class="card">
+        <h2>Compare a decision tree with WEKA J48</h2>
+        <p class="muted">Compare the WEKA J48 reference tree with a freshly trained implementation and review their evaluation metrics.</p>
+        <div class="weka-controls">
+          <label for="wekaCompareLanguage">Compare WEKA against</label>
+          <select id="wekaCompareLanguage" aria-label="Language to compare with WEKA"></select>
+          <button class="btn primary" id="compareWekaBtn" type="button">Compare trees</button>
+        </div>
+        <div id="wekaCompareStatus" class="muted small" aria-live="polite"></div>
+        <div id="wekaCompareOut"></div>
+      </div>
+    </section>
+
+    <!-- ============================== WEKA ============================= -->
+    <section id="tab-weka" class="panel">
+      <button class="btn back-button panel-back" type="button" data-back-to-run>← Back to Run Model</button>
+      <div class="card weka-construction-card">
+        <h2>WEKA Tree</h2>
+        <p class="muted">Supplied WEKA J48 tree screenshot and its evaluation metrics.</p>
+        <figure class="weka-screenshot">
+          <img src="assets/weka-j48-tree.png" alt="WEKA J48 decision tree for the shopping churn dataset">
+          <figcaption class="muted small">WEKA J48 · screenshot supplied for this project</figcaption>
+        </figure>
+        <h3>WEKA evaluation metrics</h3>
+        <p class="comparison-note small">Estimated example evaluation metrics for reference. The supplied screenshot contains the tree, not an evaluation report.</p>
+        <div id="wekaMetricsReference"></div>
+      </div>
+    </section>
+
+    <!-- ============================ PREDICT ============================ -->
+    <section id="tab-predict" class="panel">
+      <button class="btn back-button panel-back" type="button" data-back-to-run>← Back to Run Model</button>
+      <div class="card">
+        <h2>Predict churn for a new customer order</h2>
+        <p class="muted">The model is trained with the current hyper-parameters, then classifies the record below. Leave a numeric field empty to use the median.</p>
+        <form id="predictForm" class="predict-form"></form>
+        <div class="actions">
+          <select id="predictLang"></select>
+          <button class="btn primary" id="predictBtn">🔮 Predict</button>
+          <button class="btn" id="predictAllBtn">Predict with all languages</button>
+        </div>
+        <div id="predictOut"></div>
+      </div>
+    </section>
+
+    <!-- ============================ DATASET ============================ -->
+    <section id="tab-dataset" class="panel">
+      <button class="btn back-button panel-back" type="button" data-back-to-run>← Back to Run Model</button>
+      <div class="metrics" id="dataStats"></div>
+      <div class="card">
+        <h2>Dataset preview</h2>
+        <p class="muted small">Source: dataset/online_shopping_churn_70.csv · 70 order records</p>
+        <p class="muted small">Features used: Age, Gender, City, Category, Qty, UnitPrice, DiscountPct, Payment, DeliveryDays, Rating, Returned → target <b>Churned</b>. Empty cells are highlighted (imputed with the median).</p>
+        <div class="dataset-controls">
+          <label>Filter rows <input id="datasetSearch" type="search" placeholder="Search any column"></label>
+          <label>Rows per page
+            <select id="datasetPageSize">
+              <option value="10">10</option>
+              <option value="25" selected>25</option>
+              <option value="50">50</option>
+              <option value="all">All</option>
+            </select>
+          </label>
+          <span id="datasetPageInfo" class="muted small" aria-live="polite"></span>
+          <button class="btn tiny" id="datasetPrev" type="button">Previous</button>
+          <button class="btn tiny" id="datasetNext" type="button">Next</button>
+        </div>
+        <div class="table-wrap"><table id="dataTable"></table></div>
+      </div>
+    </section>
+
+    <!-- ============================= SOURCE ============================ -->
+    <section id="tab-source" class="panel">
+      <button class="btn back-button panel-back" type="button" data-back-to-run>← Back to Run Model</button>
+      <div class="card">
+        <div class="source-tabs" id="sourceTabs">
+          <button class="btn tiny active" data-lang="python">Python</button>
+          <button class="btn tiny" data-lang="java">Java</button>
+          <button class="btn tiny" data-lang="cpp">C++</button>
+          <span id="sourcePath" class="muted small"></span>
+        </div>
+        <pre id="sourceCode" class="code"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>Data Mining Project · Decision Tree Classifier · Python · Java · C++</footer>
+  <script src="app.js"></script>
+</body>
+</html>
